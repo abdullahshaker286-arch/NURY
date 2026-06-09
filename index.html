@@ -1,0 +1,4105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NURY | Luxury Fragrance House</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark: #151812;
+      --green: #4d5744;
+      --cream: #f4f2ea;
+      --soft: #fbf8f1;
+      --gold: #c8a97a;
+      --text: #25281f;
+      --muted: #6d7165;
+      --line: rgba(37, 40, 31, 0.14);
+      --white: #ffffff;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --bg: var(--cream);
+      --card: var(--white);
+      --header: rgba(244,242,234,.94);
+
+      --spring: #c98f9c;
+      --summer: #d6a848;
+      --autumn: #9b5634;
+      --winter: #415f73;
+    }
+
+    :root.dark {
+      --dark: #0a0b08;
+      --green: #5f6d50;
+      --cream: #191c16;
+      --soft: #1f221c;
+      --text: #dddcd1;
+      --muted: #94978a;
+      --line: rgba(221, 220, 209, 0.12);
+      --white: #262923;
+      --bg: #191c16;
+      --card: #1f221c;
+      --header: rgba(25,28,22,.96);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background .4s ease, color .4s ease;
+    }
+
+    .dark .intro {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(200,169,122,.18), transparent 28%),
+        radial-gradient(circle at 20% 80%, rgba(77,87,68,.4), transparent 30%),
+        linear-gradient(135deg, #080a07, #1d2219 50%, #080a07);
+    }
+
+    body.lock {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ================= INTRO — NOIR AMBRÉ LUXE ================= */
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      color: #f0e4d4;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 40% at 50% 18%, rgba(190,120,130,.08), transparent 50%),
+        radial-gradient(ellipse 90% 60% at 50% 92%, rgba(200,147,74,.16), transparent 55%),
+        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(200,147,74,.04), transparent 50%),
+        linear-gradient(168deg, #030205 0%, #0d0812 30%, #0a060e 60%, #040308 100%);
+      transition: opacity 1s ease, transform 1s cubic-bezier(.77,0,.18,1), visibility 1s ease;
+    }
+
+    .intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(89deg, rgba(200,147,74,.025) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(179deg, rgba(200,147,74,.015) 0 1px, transparent 1px 48px);
+      pointer-events: none;
+    }
+
+    .intro::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(200,147,74,.12) 20%, rgba(200,147,74,.18) 50%, rgba(200,147,74,.12) 80%, transparent);
+      transform: translateX(-50%);
+      pointer-events: none;
+      animation: beamPulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes beamPulse {
+      0%, 100% { opacity: .3; }
+      50% { opacity: 1; }
+    }
+
+    .intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-100%);
+    }
+
+    .intro-inner {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 28px;
+      transition: transform .18s ease-out;
+      will-change: transform;
+    }
+
+    /* ── AMBIENT GLOW ── */
+
+    .ambient {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(60px);
+    }
+
+    .ambient-a {
+      width: 500px;
+      height: 500px;
+      top: 15%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(190,120,130,.1), transparent 70%);
+      animation: ambientDrift 16s ease-in-out infinite alternate;
+    }
+
+    .ambient-b {
+      width: 600px;
+      height: 600px;
+      bottom: -15%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(200,147,74,.14), transparent 70%);
+      animation: ambientDrift 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.15); }
+    }
+
+    /* ── SPOTLIGHT ── */
+
+    .spotlight {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      top: 50%;
+      left: 50%;
+      margin: -210px 0 0 -210px;
+      background: radial-gradient(circle, rgba(200,147,74,.15) 0%, rgba(200,147,74,.05) 25%, rgba(200,147,74,.02) 45%, transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeIn 1.8s ease .6s forwards;
+      z-index: 3;
+      border-radius: 50%;
+    }
+
+    /* ── FOG/SMOKE ── */
+
+    .fog {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeIn 2.5s ease 1s forwards;
+    }
+
+    .fog-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      animation: fogDrift ease-in-out infinite alternate;
+    }
+
+    .fog-blob-1 {
+      width: 550px;
+      height: 550px;
+      top: 5%;
+      left: -25%;
+      background: radial-gradient(circle, rgba(200,147,74,.07), transparent 70%);
+      animation-duration: 28s;
+    }
+
+    .fog-blob-2 {
+      width: 450px;
+      height: 450px;
+      bottom: 5%;
+      right: -20%;
+      background: radial-gradient(circle, rgba(190,120,130,.05), transparent 70%);
+      animation-duration: 32s;
+      animation-delay: -10s;
+    }
+
+    .fog-blob-3 {
+      width: 380px;
+      height: 380px;
+      top: 35%;
+      left: 25%;
+      background: radial-gradient(circle, rgba(200,147,74,.04), transparent 70%);
+      animation-duration: 24s;
+      animation-delay: -16s;
+    }
+
+    @keyframes fogDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, -35px) scale(1.15); }
+    }
+
+    /* ── HORIZON BEAM ── */
+
+    .horizon {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 52%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,147,74,.15) 15%, rgba(200,147,74,.25) 50%, rgba(200,147,74,.15) 85%, transparent);
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeIn 2.2s ease .8s forwards;
+    }
+
+    .horizon::before {
+      content: "";
+      position: absolute;
+      left: 30%;
+      right: 30%;
+      top: -22px;
+      height: 44px;
+      background: linear-gradient(90deg, transparent, rgba(200,147,74,.05) 30%, rgba(200,147,74,.08) 50%, rgba(200,147,74,.05) 70%, transparent);
+      filter: blur(16px);
+    }
+
+    /* ── DUST PARTICLES ── */
+
+    .dust {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: dustFloat linear infinite;
+    }
+
+    @keyframes dustFloat {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10% { opacity: .7; }
+      85% { opacity: .5; }
+      100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+    }
+
+    /* ── LOGO MARK ── */
+
+    .logo-mark {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 32px;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      animation: logoReveal 1.2s cubic-bezier(.22,.61,.36,1) .6s forwards;
+    }
+
+    @keyframes logoReveal {
+      0% { opacity: 0; transform: scale(.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .logo-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(200,147,74,.55);
+      transform: rotate(45deg);
+      border-radius: 3px;
+    }
+
+    .logo-frame::before {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 1px solid rgba(200,147,74,.2);
+      transform: rotate(0deg);
+      border-radius: 3px;
+    }
+
+    .logo-frame::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 3px;
+      height: 3px;
+      margin-left: -1.5px;
+      background: rgba(200,147,74,.7);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(200,147,74,.5), 0 0 25px rgba(200,147,74,.2);
+      animation: dotPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: .4; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    .logo-mark span {
+      font-size: 40px;
+      letter-spacing: 3px;
+      color: rgba(239,227,211,.85);
+      font-weight: 100;
+      font-family: Georgia, "Times New Roman", serif;
+      margin-top: 3px;
+    }
+
+    /* ── TYPOGRAPHY ── */
+
+    .intro h1 {
+      font-size: clamp(72px, 14vw, 180px);
+      font-weight: 100;
+      letter-spacing: clamp(18px, 3.2vw, 42px);
+      line-height: .85;
+      text-transform: uppercase;
+      color: rgba(239,227,211,.92);
+    }
+
+    .char-container {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .char {
+      display: inline-block;
+      opacity: 0;
+      animation: charAppear .8s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+
+    @keyframes charAppear {
+      0% { opacity: 0; filter: blur(12px); transform: translateY(18px) scale(.95); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+    }
+
+    /* ── DIVIDER ── */
+
+    .intro-line {
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,147,74,.55), transparent);
+      margin: 20px auto 0;
+      opacity: 0;
+      animation: lineDraw 1.2s ease 2.6s forwards;
+    }
+
+    @keyframes lineDraw {
+      0% { width: 0; opacity: 1; }
+      100% { width: 160px; opacity: 1; }
+    }
+
+    /* ── TAGLINE ── */
+
+    .intro .tagline {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 9px;
+      text-transform: uppercase;
+      color: rgba(239,227,211,.6);
+      margin-top: 18px;
+    }
+
+    .tagline-inner {
+      display: inline-block;
+    }
+
+    .tagline-inner span {
+      display: inline-block;
+      opacity: 0;
+      animation: tagFade .9s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+
+    @keyframes tagFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── ENTER BUTTON ── */
+
+    .enter-btn {
+      margin-top: 44px;
+      padding: 15px 48px;
+      border: 1px solid rgba(200,147,74,.45);
+      background: transparent;
+      color: rgba(240,228,212,.75);
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 3.6s forwards;
+      transition: all .5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enter-btn:hover {
+      border-color: rgba(200,147,74,.85);
+      color: #f0e4d4;
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(200,147,74,.1);
+    }
+
+    .enter-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(200,147,74,.08), transparent);
+      transform: translateX(-100%);
+      transition: transform .7s cubic-bezier(.22,.61,.36,1);
+    }
+
+    .enter-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    /* ── KEYFRAMES ── */
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SITE ================= */
+
+    .site {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .site.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .topbar {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 11px 15px;
+      font: 11px var(--sans);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      transition: background .4s ease;
+    }
+
+    .nav {
+      max-width: 1360px;
+      margin: auto;
+      padding: 22px 30px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      font: 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .links a {
+      position: relative;
+    }
+
+    .links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 0;
+      height: 1px;
+      background: var(--green);
+      transition: .3s ease;
+    }
+
+    .links a:hover::after {
+      width: 100%;
+    }
+
+    .brand-logo {
+      font-size: 34px;
+      letter-spacing: 11px;
+      font-weight: 300;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .icon {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font: 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero-text {
+      padding: clamp(56px, 8vw, 112px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font: 11px var(--sans);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+
+    .hero h2 {
+      font-size: clamp(46px, 7.4vw, 100px);
+      font-weight: 300;
+      line-height: .93;
+      color: #303529;
+      margin-bottom: 26px;
+    }
+
+    .hero p {
+      font: 15px/1.9 var(--sans);
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      padding: 15px 31px;
+      border: 1px solid var(--green);
+      font: 11px var(--sans);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      transition: .35s ease;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn:hover {
+      background: var(--green);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .hero-img {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 48% 44%, rgba(255,255,255,.35), transparent 18%),
+        radial-gradient(circle at 65% 25%, rgba(200,169,122,.42), transparent 28%),
+        linear-gradient(135deg, #20251c, #59624e 44%, #e3d4bf);
+    }
+
+    .hero-img::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        repeating-linear-gradient(115deg, rgba(255,255,255,.1) 0 1px, transparent 1px 34px);
+      transform: rotate(4deg);
+      animation: drift 18s linear infinite;
+    }
+
+    .glass {
+      position: absolute;
+      left: 42px;
+      bottom: 42px;
+      width: min(390px, calc(100% - 84px));
+      padding: 28px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.32);
+      backdrop-filter: blur(14px);
+      color: white;
+      z-index: 2;
+    }
+
+    .glass h3 {
+      font-size: 28px;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .glass p {
+      font: 13px/1.7 var(--sans);
+      color: rgba(255,255,255,.84);
+      margin: 0;
+    }
+
+    @keyframes drift {
+      to { transform: translateX(140px) rotate(4deg); }
+    }
+
+    .trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      font: 12px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .stars {
+      color: var(--gold);
+    }
+
+    section {
+      max-width: 1360px;
+      margin: auto;
+      padding: 78px 30px;
+    }
+
+    .head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 36px;
+    }
+
+    .head h2 {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 300;
+      color: #303529;
+      margin: 14px 0;
+    }
+
+    .head p {
+      font: 14px/1.8 var(--sans);
+      color: var(--muted);
+    }
+
+    /* ================= FILTERS ================= */
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding: 20px 0 28px;
+    }
+
+    .filter-block {
+      display: grid;
+      gap: 15px;
+    }
+
+    .filter-title {
+      font: 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font: 11px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .25s ease;
+      color: var(--text);
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .price-input {
+      width: 145px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      background: white;
+      outline: none;
+      font: 13px var(--sans);
+    }
+
+    .price-input:focus {
+      border-color: var(--green);
+    }
+
+    select {
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      background: white;
+      outline: none;
+      min-width: 190px;
+      font: 13px var(--sans);
+    }
+
+    .results-line {
+      margin-bottom: 22px;
+      font: 13px var(--sans);
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= PRODUCTS ================= */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .product {
+      background: var(--card);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+      transition: .35s ease;
+      cursor: pointer;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 55px rgba(0,0,0,.1);
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(77,87,68,.92);
+      color: white;
+      padding: 7px 11px;
+      font: 10px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .gender-chip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255,255,255,.82);
+      color: var(--text);
+      padding: 7px 11px;
+      font: 10px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+      border: 1px solid rgba(255,255,255,.5);
+    }
+
+    .pic {
+      height: 360px;
+      overflow: hidden;
+      background: #e8decf;
+    }
+
+    .pic img,
+    .pic svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: .75s ease;
+    }
+
+    .pic img {
+      object-fit: cover;
+    }
+
+    .product:hover .pic img,
+    .product:hover .pic svg {
+      transform: scale(1.055);
+    }
+
+    .info {
+      text-align: center;
+      padding: 23px;
+    }
+
+    .brand {
+      font: 10px var(--sans);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .info h3 {
+      font-size: 23px;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .notes {
+      font: 13px/1.65 var(--sans);
+      color: var(--muted);
+      min-height: 42px;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .meta span {
+      font: 10px var(--sans);
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      color: var(--muted);
+    }
+
+    .price {
+      font: 15px var(--sans);
+      margin-bottom: 18px;
+    }
+
+    .add {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--green);
+      background: transparent;
+      cursor: pointer;
+      font: 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .add:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 55px 25px;
+      text-align: center;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .empty-state h3 {
+      font-size: 30px;
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+
+    .empty-state p {
+      font: 14px/1.8 var(--sans);
+      color: var(--muted);
+    }
+
+    /* ================= SEASONS ================= */
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    .season {
+      min-height: 360px;
+      padding: 38px 24px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: .45s ease;
+    }
+
+    .season:last-child {
+      border-right: 0;
+    }
+
+    .season::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .75;
+      transition: .45s ease;
+    }
+
+    .season:hover {
+      transform: translateY(-8px);
+      z-index: 2;
+      box-shadow: 0 25px 55px rgba(0,0,0,.12);
+    }
+
+    .season > div {
+      position: relative;
+      z-index: 2;
+    }
+
+    .season-icon {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 42px;
+      background: rgba(255,255,255,.42);
+      border: 1px solid rgba(255,255,255,.62);
+      transition: .5s ease;
+    }
+
+    .season:hover .season-icon {
+      transform: scale(1.08) rotate(6deg);
+    }
+
+    .season h3 {
+      font: 11px var(--sans);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .season h4 {
+      font-size: 29px;
+      font-weight: 300;
+      margin: 10px 0 12px;
+    }
+
+    .season p {
+      font: 13px/1.8 var(--sans);
+      opacity: .82;
+      margin-bottom: 20px;
+    }
+
+    .season small {
+      display: inline-block;
+      font: 10px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 5px;
+      opacity: .8;
+    }
+
+    .spring { color: #755858; }
+    .spring::before {
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255,255,255,.65), transparent 22%),
+        radial-gradient(circle at 75% 75%, rgba(201,143,156,.2), transparent 28%),
+        linear-gradient(135deg, #fff7f7, #f4dfe3);
+    }
+
+    .summer { color: #805e2d; }
+    .summer::before {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,.72), transparent 20%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 24px),
+        linear-gradient(135deg, #fff8df, #f3d588);
+    }
+
+    .autumn { color: #73442e; }
+    .autumn::before {
+      background:
+        radial-gradient(circle at 70% 20%, rgba(255,255,255,.45), transparent 20%),
+        radial-gradient(circle at 20% 80%, rgba(155,86,52,.16), transparent 28%),
+        linear-gradient(135deg, #f8eadc, #d4a17d);
+    }
+
+    .winter { color: #2e4554; }
+    .winter::before {
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.72), transparent 18%),
+        radial-gradient(circle at 70% 70%, rgba(65,95,115,.14), transparent 25%),
+        linear-gradient(135deg, #f3fbff, #c8d9e3);
+    }
+
+    /* ================= STORY ================= */
+
+    .story {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 58px;
+      align-items: center;
+    }
+
+    .story-img {
+      min-height: 520px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255,255,255,.5), transparent 20%),
+        radial-gradient(circle at 62% 28%, rgba(200,169,122,.3), transparent 28%),
+        linear-gradient(135deg, #1f241c, #64705b 42%, #e8d6bd);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-img::before {
+      content: "NURY";
+      position: absolute;
+      inset: 45px;
+      border: 1px solid rgba(255,255,255,.32);
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.8);
+      font-size: 62px;
+      letter-spacing: 18px;
+    }
+
+    .story h2 {
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+
+    .story p {
+      font: 15px/1.9 var(--sans);
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .newsletter {
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    .newsletter h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 300;
+      margin-bottom: 14px;
+    }
+
+    .newsletter p {
+      font: 14px var(--sans);
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .form {
+      display: flex;
+      max-width: 570px;
+      margin: auto;
+      border: 1px solid var(--green);
+      background: white;
+    }
+
+    .form input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 17px;
+      font-family: var(--sans);
+    }
+
+    .form button {
+      border: 0;
+      background: var(--green);
+      color: white;
+      padding: 0 27px;
+      cursor: pointer;
+      font: 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      background: #20251c;
+      color: white;
+      padding: 52px 30px 26px;
+    }
+
+    .foot {
+      max-width: 1360px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    footer h3,
+    footer h4 {
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    footer h3 {
+      font-size: 34px;
+      letter-spacing: 9px;
+    }
+
+    footer p,
+    footer a {
+      display: block;
+      font: 13px/1.8 var(--sans);
+      color: rgba(255,255,255,.72);
+      margin-bottom: 7px;
+    }
+
+    .copy {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.12);
+      margin-top: 30px;
+      padding-top: 20px;
+      font: 12px var(--sans);
+      color: rgba(255,255,255,.5);
+    }
+
+    /* ================= CART ================= */
+
+    .cart {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 5000;
+      width: min(430px, 100%);
+      height: 100vh;
+      background: white;
+      box-shadow: -20px 0 60px rgba(0,0,0,.16);
+      transform: translateX(105%);
+      transition: .45s cubic-bezier(.77,0,.18,1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart.open {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      padding: 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-head h3 {
+      font-size: 28px;
+      font-weight: 300;
+    }
+
+    .close {
+      border: 0;
+      background: transparent;
+      font-size: 30px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .cart-items {
+      flex: 1;
+      padding: 22px;
+      overflow: auto;
+      font-family: var(--sans);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 15px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .cart-item small {
+      color: var(--muted);
+    }
+
+    .cart-total {
+      padding: 0 24px;
+      font: 16px var(--sans);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .checkout {
+      margin: 24px;
+      padding: 15px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font: 11px var(--sans);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 25px;
+      z-index: 7000;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green);
+      color: white;
+      padding: 13px 22px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .35s ease;
+      font: 12px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= MODALS ================= */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 6000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15,18,13,.68);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(980px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--soft);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 40px 100px rgba(0,0,0,.35);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      background: rgba(255,255,255,.75);
+      font-size: 26px;
+      z-index: 4;
+      color: var(--text);
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      min-height: 620px;
+    }
+
+    .order-art {
+      padding: 42px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #e7ddcc, #f8f4ec);
+      border-right: 1px solid var(--line);
+    }
+
+    .order-art svg {
+      width: 100%;
+      height: 500px;
+      max-height: 62vh;
+    }
+
+    .order-content {
+      padding: 54px 44px 42px;
+    }
+
+    .order-content h2 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .order-content .desc {
+      font: 14px/1.8 var(--sans);
+      color: var(--muted);
+      margin: 18px 0;
+    }
+
+    .order-form {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      font: 10px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--line);
+      background: white;
+      outline: none;
+      font: 14px var(--sans);
+    }
+
+    .field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .confirm-order {
+      margin-top: 10px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: white;
+      padding: 15px;
+      font: 11px var(--sans);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .season-modal-box {
+      width: min(1180px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--soft);
+      position: relative;
+    }
+
+    .season-hero {
+      padding: 70px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .season-hero .big-icon {
+      font-size: 74px;
+      margin-bottom: 18px;
+    }
+
+    .season-hero h2 {
+      font-size: clamp(42px, 7vw, 82px);
+      font-weight: 300;
+      line-height: .95;
+      margin-bottom: 18px;
+    }
+
+    .season-hero p {
+      font: 15px/1.8 var(--sans);
+      max-width: 720px;
+      margin: auto;
+      color: rgba(37,40,31,.75);
+    }
+
+    .season-products {
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .spring-bg {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,.7), transparent 16%),
+        linear-gradient(135deg, #fff7f7, #efd4db);
+      color: #755858;
+    }
+
+    .summer-bg {
+      background:
+        radial-gradient(circle at 50% 16%, rgba(255,255,255,.8), transparent 18%),
+        linear-gradient(135deg, #fff8df, #f0ca69);
+      color: #805e2d;
+    }
+
+    .autumn-bg {
+      background:
+        radial-gradient(circle at 78% 20%, rgba(255,255,255,.45), transparent 18%),
+        linear-gradient(135deg, #faeadb, #c1845c);
+      color: #73442e;
+    }
+
+    .winter-bg {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,.82), transparent 18%),
+        linear-gradient(135deg, #f3fbff, #b9d2df);
+      color: #2e4554;
+    }
+
+    /* ================= DARK MODE TOGGLE ================= */
+
+    .toggle-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .toggle-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text);
+      transition: .3s ease;
+      display: grid;
+      place-items: center;
+    }
+
+    .toggle-btn svg {
+      width: 22px;
+      height: 22px;
+      transition: .3s ease;
+    }
+
+    .toggle-btn:hover svg {
+      opacity: .65;
+    }
+
+    /* ================= SEASON SVG ICON ================= */
+
+    .season-icon svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .big-icon svg {
+      width: 74px;
+      height: 74px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* ================= INTRO PARTICLES ================= */
+
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* ================= SEASON MODAL FILTERS ================= */
+
+    .season-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 20px 36px;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .season-filter-bar .filter-title {
+      font: 10px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .season-filter-bar .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .season-filter-bar .filter {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font: 10px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .25s ease;
+      color: var(--text);
+    }
+
+    .season-filter-bar .filter.active,
+    .season-filter-bar .filter:hover {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .season-filter-bar .price-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .season-filter-bar .price-input {
+      width: 90px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      outline: none;
+      font: 12px var(--sans);
+    }
+
+    .season-filter-bar .price-input:focus {
+      border-color: var(--green);
+    }
+
+    /* ================= COLLAPSIBLE GRID ================= */
+
+    .grid-wrap {
+      transition: max-height .5s cubic-bezier(.77,0,.18,1), opacity .35s ease, margin .3s ease, padding .3s ease;
+      overflow: hidden;
+      max-height: 8000px;
+      opacity: 1;
+    }
+
+    .grid-wrap.collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin: 0 !important;
+      padding: 0;
+    }
+
+    .grid-wrap.collapsed .grid {
+      margin: 0;
+    }
+
+    .grid-toggle {
+      display: none;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      font: 12px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      text-align: center;
+      transition: .3s ease;
+      margin-bottom: 18px;
+    }
+
+    .grid-toggle:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .grid-toggle svg {
+      display: inline-block;
+      vertical-align: middle;
+      width: 14px;
+      height: 14px;
+      margin-right: 6px;
+      transition: transform .3s ease;
+    }
+
+    .grid-toggle.open svg {
+      transform: rotate(180deg);
+    }
+
+    /* ================= LANGUAGE TOGGLE ================= */
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font: 11px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      transition: .3s ease;
+      border-radius: 0;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* ================= MOBILE NAV ================= */
+
+    .hamburger {
+      display: none;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 201;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--text);
+      transition: .3s ease;
+      border-radius: 1px;
+    }
+
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -5px); }
+
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 199;
+      background: rgba(5,4,8,.85);
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .mobile-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 80vw);
+      z-index: 200;
+      background: var(--soft);
+      transform: translateX(100%);
+      transition: transform .45s cubic-bezier(.77,0,.18,1);
+      padding: 90px 30px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: -20px 0 50px rgba(0,0,0,.2);
+      overflow-y: auto;
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a,
+    .mobile-menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 16px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      font: 13px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text);
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu button:hover {
+      color: var(--green);
+      padding-left: 6px;
+    }
+
+    .mobile-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ================= MUSIC PLAYER ================= */
+
+    .music-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9000;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(200,147,74,.35);
+      background: rgba(5,4,8,.65);
+      backdrop-filter: blur(12px);
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all .4s ease;
+      color: rgba(240,228,212,.7);
+    }
+
+    .music-btn:hover {
+      border-color: rgba(200,147,74,.7);
+      color: #f0e4d4;
+      transform: scale(1.05);
+    }
+
+    .music-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: .3s ease;
+    }
+
+    .music-btn.muted svg {
+      opacity: .45;
+    }
+
+    /* ================= BOTTOM DASHBOARD ================= */
+
+    .dashboard {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: rgba(250,248,244,.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      padding: 6px 0 env(safe-area-inset-bottom, 6px);
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .dash-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      transition: color .25s ease;
+      padding: 6px 12px;
+      min-width: 56px;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    .dash-item svg {
+      width: 22px;
+      height: 22px;
+      transition: .25s ease;
+    }
+
+    .dash-item span {
+      font: 9px var(--sans);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s ease;
+    }
+
+    .dash-item.active {
+      color: var(--green);
+    }
+
+    .dash-item.active svg {
+      transform: translateY(-1px);
+    }
+
+    .dash-badge {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      background: var(--green);
+      color: white;
+      font: 8px var(--sans);
+      min-width: 16px;
+      height: 16px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+      pointer-events: none;
+    }
+
+    .dark .dashboard {
+      background: rgba(25,28,22,.94);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 1050px) {
+      .hero,
+      .story,
+      .order-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .grid,
+      .season-products {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .season-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .season {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .season:nth-child(2) {
+        border-right: 0;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .dashboard { display: flex; }
+      .grid-toggle { display: block; }
+      .grid-wrap:not(.collapsed) { margin-bottom: 14px; }
+      .results-line { margin-bottom: 12px; }
+      .hamburger { display: flex; }
+      .links { display: none; }
+      body { padding-bottom: 62px; }
+
+      .nav {
+        grid-template-columns: auto 1fr auto;
+        padding: 14px 18px;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        font-size: 26px;
+        letter-spacing: 7px;
+        text-align: center;
+      }
+
+      .actions {
+        gap: 8px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-text {
+        padding: 44px 24px 20px;
+      }
+
+      .hero h2 {
+        font-size: clamp(32px, 8vw, 46px);
+      }
+
+      .hero p {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .hero-img {
+        min-height: 380px;
+        order: -1;
+      }
+
+      .glass {
+        left: 18px;
+        bottom: 18px;
+        width: calc(100% - 36px);
+        padding: 18px;
+      }
+
+      .glass h3 { font-size: 22px; }
+      .glass p { font-size: 12px; }
+
+      .trust {
+        padding: 12px 16px;
+        gap: 10px;
+        font-size: 10px;
+      }
+
+      section {
+        padding: 44px 18px;
+      }
+
+      .head h2 {
+        font-size: clamp(26px, 6vw, 36px);
+      }
+
+      .grid,
+      .season-products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .product {
+        font-size: 13px;
+      }
+
+      .pic {
+        height: 200px;
+      }
+
+      .info {
+        padding: 14px;
+      }
+
+      .info h3 {
+        font-size: 18px;
+      }
+
+      .notes {
+        font-size: 12px;
+        min-height: auto;
+        margin-bottom: 10px;
+      }
+
+      .meta span {
+        font-size: 9px;
+        padding: 4px 6px;
+      }
+
+      .price {
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .add {
+        padding: 10px;
+        font-size: 10px;
+      }
+
+      .badge, .gender-chip {
+        font-size: 8px;
+        padding: 4px 8px;
+      }
+
+      .season {
+        min-height: auto;
+        padding: 24px 16px;
+      }
+
+      .season h4 {
+        font-size: 22px;
+        margin: 8px 0;
+      }
+
+      .season-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 16px;
+      }
+
+      .season-icon svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .season-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .story-img {
+        min-height: 280px;
+      }
+
+      .foot {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .form,
+      .form-row {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .form button {
+        padding: 15px;
+      }
+
+      .order-content {
+        padding: 34px 20px 24px;
+      }
+
+      .order-art {
+        padding: 20px;
+      }
+
+      .season-filter-bar {
+        padding: 14px 18px;
+        gap: 10px;
+      }
+
+      .season-filter-bar .price-input {
+        width: 70px;
+      }
+
+      .season-products {
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .season-hero {
+        padding: 40px 20px;
+      }
+
+      .season-hero h2 {
+        font-size: clamp(28px, 6vw, 42px);
+      }
+
+      .music-btn {
+        right: 14px;
+        bottom: 14px;
+        width: 38px;
+        height: 38px;
+      }
+
+      .music-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .grid,
+      .season-grid,
+      .season-products {
+        grid-template-columns: 1fr;
+      }
+
+      .pic {
+        height: 260px;
+      }
+
+      .nav {
+        padding: 10px 14px;
+      }
+
+      .brand-logo {
+        font-size: 22px;
+        letter-spacing: 5px;
+      }
+
+      .intro h1 {
+        letter-spacing: 8px;
+      }
+
+      .intro .tagline {
+        letter-spacing: 4px;
+        line-height: 1.8;
+      }
+
+      .action-btns,
+      .toggle-group {
+        gap: 6px;
+      }
+
+      .price-input {
+        width: 100%;
+      }
+
+      .price-row {
+        display: grid;
+      }
+
+      .season-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .season-filter-bar .price-row {
+        display: flex;
+      }
+
+      .toolbar {
+        gap: 12px;
+      }
+
+      .filters {
+        gap: 6px;
+      }
+
+      .filter {
+        padding: 7px 10px;
+        font-size: 10px;
+      }
+
+      section {
+        padding: 30px 14px;
+      }
+
+      .head {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- INTRO — NOIR AMBRÉ -->
+  <div class="intro" id="intro">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="spotlight"></div>
+    <div class="fog">
+      <div class="fog-blob fog-blob-1"></div>
+      <div class="fog-blob fog-blob-2"></div>
+      <div class="fog-blob fog-blob-3"></div>
+    </div>
+    <div class="horizon"></div>
+    <div class="dust" id="dustContainer"></div>
+
+    <div class="intro-inner" id="parallaxLayer">
+      <div class="logo-mark">
+        <div class="logo-frame"></div>
+        <span>N</span>
+      </div>
+      <h1 id="introTitle">NURY</h1>
+      <div class="intro-line"></div>
+      <p class="tagline"><span class="tagline-inner" id="taglineInner">Luxury Fragrance House</span></p>
+      <button class="enter-btn" id="enterBtn">Explore</button>
+    </div>
+  </div>
+
+  <!-- WEBSITE -->
+  <main class="site" id="site">
+    <div class="topbar">
+      Free delivery on luxury fragrance orders
+    </div>
+
+    <header>
+      <nav class="nav">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="links">
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#seasons">Seasons</a></li>
+          <li><a href="#story">Story</a></li>
+        </ul>
+
+        <a href="#" class="brand-logo">NURY</a>
+
+        <div class="actions">
+          <button class="lang-btn" id="langToggle" title="العربية">EN</button>
+          <button class="toggle-btn" id="darkToggle" title="Dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button class="icon" id="cartBtn">Cart <span id="cartCount">0</span></button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#shop" class="mobile-link">Shop</a>
+      <a href="#seasons" class="mobile-link">Seasons</a>
+      <a href="#story" class="mobile-link">Story</a>
+      <div class="mobile-actions">
+        <button class="lang-btn" id="mobileLangToggle" title="العربية">EN</button>
+        <button class="toggle-btn" id="mobileDarkToggle" title="Dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Signature Collection</p>
+        <h2>Scents that speak before you do.</h2>
+        <p>
+          Discover a curated fragrance universe divided by season, mood, gender, and budget.
+          Every perfume opens a complete demo order experience.
+        </p>
+        <a href="#shop" class="btn">Explore Collection</a>
+      </div>
+
+      <div class="hero-img" style="background-image: url(images/hero.jpg); background-size: cover; background-position: center;">
+        <div class="glass">
+          <h3>New Seasonal System</h3>
+          <p>
+            Spring florals, summer citrus, autumn amber, and winter oud — each with its own identity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <span class="stars">★★★★★</span>
+      <span>Long Lasting Inspired Scents</span>
+      <span>Gender Based Filtering</span>
+      <span>Seasonal Fragrance Guide</span>
+      <span>Demo Order System</span>
+    </div>
+
+    <section id="shop">
+      <div class="head">
+        <p class="eyebrow">Fragrance Collection</p>
+        <h2>International Perfume Selection</h2>
+        <p>
+          Choose by gender, season, price, or fragrance family. Click any perfume to start a demo order.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-block">
+          <div>
+            <p class="filter-title">Gender</p>
+            <div class="filters" id="genderFilters">
+              <button class="filter active" data-gender="all">All</button>
+              <button class="filter" data-gender="men">Men</button>
+              <button class="filter" data-gender="women">Women</button>
+              <button class="filter" data-gender="unisex">Unisex</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="filter-title">Season</p>
+            <div class="filters" id="seasonFilters">
+              <button class="filter active" data-season="all">All Seasons</button>
+              <button class="filter" data-season="spring">Spring</button>
+              <button class="filter" data-season="summer">Summer</button>
+              <button class="filter" data-season="autumn">Autumn</button>
+              <button class="filter" data-season="winter">Winter</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="filter-title">Price Range</p>
+            <div class="price-row">
+              <input class="price-input" id="minPrice" type="number" min="0" placeholder="Min price" />
+              <input class="price-input" id="maxPrice" type="number" min="0" placeholder="Max price" />
+              <button class="filter" id="clearPrice">Clear Price</button>
+            </div>
+          </div>
+        </div>
+
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="low">Price Low to High</option>
+          <option value="high">Price High to Low</option>
+          <option value="name">Name A to Z</option>
+        </select>
+      </div>
+
+      <div class="results-line">
+        <span id="resultCount">Showing products</span>
+        <span>Tip: اضغط على أي برفان لفتح نظام الطلب التجريبي</span>
+      </div>
+
+      <button class="grid-toggle" id="gridToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+        <span id="toggleLabel">Show Products</span>
+      </button>
+
+      <div class="grid-wrap" id="gridWrap">
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="seasons">
+      <div class="head">
+        <p class="eyebrow">Choose By Mood</p>
+        <h2>Fragrance For Every Season</h2>
+        <p>
+          Each season has its own identity, notes, colors, icon, and dedicated perfume recommendations.
+        </p>
+      </div>
+
+      <div class="season-grid">
+        <article class="season spring" data-season-card="spring">
+          <div>
+            <div class="season-icon">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 32v22" opacity=".5"/>
+                <path d="M40 26c5-7 14-9 12 0-2 5-6 7-12 0z" opacity=".7"/>
+                <path d="M40 26c-5-7-14-9-12 0 2 5 6 7 12 0z" opacity=".7"/>
+                <path d="M40 26c5 7 9 14 0 12-5-2-7-6 0-12z" opacity=".7"/>
+                <path d="M40 26c-5 7-9 14 0 12 5-2 7-6 0-12z" opacity=".7"/>
+                <circle cx="44" cy="22" r="3.5" fill="currentColor" opacity=".35"/>
+                <path d="M40 48c2 3 2 7 6 4" opacity=".4"/>
+              </svg>
+            </div>
+            <h3>Spring</h3>
+            <h4>Soft Florals</h4>
+            <p>Rose, peony, jasmine, green tea, and clean musks.</p>
+            <small>Open Spring Selection</small>
+          </div>
+        </article>
+
+        <article class="season summer" data-season-card="summer">
+          <div>
+            <div class="season-icon">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="11"/>
+                <path d="M40 16v6" opacity=".5"/>
+                <path d="M40 58v6" opacity=".5"/>
+                <path d="M16 40h6" opacity=".5"/>
+                <path d="M58 40h6" opacity=".5"/>
+                <path d="M22 22l5 5" opacity=".5"/>
+                <path d="M53 53l5 5" opacity=".5"/>
+                <path d="M22 58l5-5" opacity=".5"/>
+                <path d="M53 27l5-5" opacity=".5"/>
+              </svg>
+            </div>
+            <h3>Summer</h3>
+            <h4>Fresh Citrus</h4>
+            <p>Bergamot, grapefruit, marine notes, mint, and tea.</p>
+            <small>Open Summer Selection</small>
+          </div>
+        </article>
+
+        <article class="season autumn" data-season-card="autumn">
+          <div>
+            <div class="season-icon">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 58c12-18 34-28 44-36-10 10-12 28-8 34-12-4-24-2-36 2z" opacity=".8"/>
+                <path d="M60 26l-16 12" opacity=".4" stroke-width=".8"/>
+                <path d="M52 42l-4-4" opacity=".4" stroke-width=".8"/>
+                <circle cx="26" cy="56" r="2" fill="currentColor" opacity=".25"/>
+              </svg>
+            </div>
+            <h3>Autumn</h3>
+            <h4>Warm Amber</h4>
+            <p>Vanilla, amber, cinnamon, spice, tobacco, and soft woods.</p>
+            <small>Open Autumn Selection</small>
+          </div>
+        </article>
+
+        <article class="season winter" data-season-card="winter">
+          <div>
+            <div class="season-icon">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 10v60" opacity=".5"/>
+                <path d="M10 40h60" opacity=".5"/>
+                <path d="M18 18l44 44" opacity=".35"/>
+                <path d="M62 18L18 62" opacity=".35"/>
+                <path d="M25 25l-8-8" opacity=".25"/>
+                <path d="M55 25l8-8" opacity=".25"/>
+                <path d="M25 55l-8 8" opacity=".25"/>
+                <path d="M55 55l8 8" opacity=".25"/>
+                <circle cx="40" cy="40" r="2" fill="currentColor" opacity=".3"/>
+              </svg>
+            </div>
+            <h3>Winter</h3>
+            <h4>Oud & Smoke</h4>
+            <p>Oud, leather, incense, dark woods, musk, and resin.</p>
+            <small>Open Winter Selection</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="story">
+        <div class="story-img" style="background-image: url(images/story.jpg); background-size: cover; background-position: center;"></div>
+
+        <div>
+          <p class="eyebrow">Our Story</p>
+          <h2>A quiet luxury fragrance experience.</h2>
+          <p>
+            NURY is designed as a minimal luxury fragrance house with a clean beige palette,
+            earthy green details, gold accents, seasonal recommendations, and refined product presentation.
+          </p>
+          <p>
+            This is a fully static HTML, CSS and JavaScript experience. No broken external images.
+          </p>
+          <a href="#shop" class="btn">Shop Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <h2>Join the NURY circle</h2>
+      <p>Receive new scent drops, offers, and fragrance recommendations.</p>
+
+      <form class="form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to NURY!')">
+        <input type="email" placeholder="Your email address" required />
+        <button>Subscribe</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="foot">
+        <div>
+          <h3>NURY</h3>
+          <p>
+            A luxury-inspired fragrance interface created as a static HTML, CSS and JavaScript page.
+          </p>
+        </div>
+
+        <div>
+          <h4>Shop</h4>
+          <a href="#shop">Perfumes</a>
+          <a href="#seasons">Seasonal Scents</a>
+          <a href="#story">Gift Sets</a>
+        </div>
+
+        <div>
+          <h4>Support</h4>
+          <a href="#">Shipping</a>
+          <a href="#">Returns</a>
+          <a href="#">FAQ</a>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <p>Cairo, Egypt</p>
+          <p>hello@nury.demo</p>
+          <p>+20 100 000 0000</p>
+        </div>
+      </div>
+
+      <div class="copy">
+        &copy; 2026 NURY &mdash; Demo website<br>
+        <span style="opacity:.6;font-size:11px;letter-spacing:1px;">Design by Abdullah Shaker &mdash; 01153536185</span>
+      </div>
+    </footer>
+
+    <!-- Bottom dashboard -->
+    <nav class="dashboard" id="dashboard">
+      <button class="dash-item active" data-section="shop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span>Shop</span>
+      </button>
+      <button class="dash-item" data-section="seasons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span>Seasons</span>
+      </button>
+      <button class="dash-item" data-section="story">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+        </svg>
+        <span>Story</span>
+      </button>
+      <button class="dash-item" data-section="cart" id="dashCart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+        </svg>
+        <span>Cart</span>
+        <span class="dash-badge" id="dashBadge">0</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- CART -->
+  <aside class="cart" id="cart">
+    <div class="cart-head">
+      <h3>Your Cart</h3>
+      <button class="close" id="closeCart">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      Your cart is empty.
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">EGP 0</strong>
+    </div>
+
+    <button class="checkout" id="cartCheckout">Demo Checkout</button>
+  </aside>
+
+  <!-- ORDER MODAL -->
+  <div class="modal" id="orderModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeOrder">&times;</button>
+
+      <div class="order-layout">
+        <div class="order-art" id="orderArt"></div>
+
+        <div class="order-content">
+          <p class="eyebrow" id="orderBrand">Brand</p>
+          <h2 id="orderName">Perfume Name</h2>
+          <p class="desc" id="orderNotes">Notes</p>
+
+          <div class="meta" id="orderMeta"></div>
+          <p class="price" id="orderPrice">EGP 0</p>
+
+          <form class="order-form" id="orderForm">
+            <div class="form-row">
+              <div class="field">
+                <label>Size</label>
+                <select id="orderSize" required>
+                  <option value="50ml">50ml</option>
+                  <option value="100ml">100ml</option>
+                  <option value="200ml">200ml</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Quantity</label>
+                <input id="orderQty" type="number" min="1" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Customer Name</label>
+                <input id="customerName" type="text" placeholder="Your name" required />
+              </div>
+
+              <div class="field">
+                <label>Phone Number</label>
+                <input id="customerPhone" type="tel" placeholder="+20..." required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Address</label>
+              <textarea id="customerAddress" placeholder="City, area, street, building..." required></textarea>
+            </div>
+
+            <button class="confirm-order" type="submit">Confirm Demo Order</button>
+            <button class="add" type="button" id="modalAddCart">Add To Cart Instead</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEASON MODAL -->
+  <div class="modal" id="seasonModal">
+    <div class="season-modal-box">
+      <button class="modal-close" id="closeSeason">&times;</button>
+      <div class="season-hero" id="seasonHero"></div>
+      <div class="season-filter-bar" id="seasonFilterBar">
+        <span class="filter-title">Gender</span>
+        <div class="filters" id="seasonGenderFilters">
+          <button class="filter active" data-sgender="all">All</button>
+          <button class="filter" data-sgender="men">Men</button>
+          <button class="filter" data-sgender="women">Women</button>
+          <button class="filter" data-sgender="unisex">Unisex</button>
+        </div>
+        <span class="filter-title">Price</span>
+        <div class="price-row">
+          <input class="price-input" id="sMinPrice" type="number" min="0" placeholder="Min" />
+          <input class="price-input" id="sMaxPrice" type="number" min="0" placeholder="Max" />
+        </div>
+        <span class="filter-title">Family</span>
+        <select id="sFamilyFilter" style="padding:8px 10px;border:1px solid var(--line);background:var(--white);font:12px var(--sans);outline:none;min-width:130px;">
+          <option value="all">All Families</option>
+        </select>
+      </div>
+      <div class="season-products" id="seasonProducts"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to cart</div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="images/background.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicBtn" title="Toggle music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+  </button>
+
+  <script>
+    const products = [
+      {
+        name: "Dior Sauvage",
+        brand: "Dior",
+        gender: "men",
+        season: "summer",
+        family: "Fresh Spicy",
+        notes: "Bergamot, pepper, ambroxan",
+        price: 3950,
+        badge: "Best Seller",
+        color1: "#dce8ee",
+        color2: "#536b7a",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Bleu de Chanel",
+        brand: "Chanel",
+        gender: "men",
+        season: "summer",
+        family: "Citrus Woody",
+        notes: "Citrus, incense, sandalwood",
+        price: 4300,
+        badge: "Iconic",
+        color1: "#d9e7ee",
+        color2: "#1d3346",
+        accent: "#91a8b7"
+      },
+      {
+        name: "Acqua Fresh Marine",
+        brand: "NURY Select",
+        gender: "men",
+        season: "summer",
+        family: "Aquatic",
+        notes: "Sea salt, mint, lemon, cedar",
+        price: 2850,
+        badge: "Fresh",
+        color1: "#e1f7fb",
+        color2: "#2089a6",
+        accent: "#f6d17b"
+      },
+      {
+        name: "Creed Aventus",
+        brand: "Creed",
+        gender: "men",
+        season: "spring",
+        family: "Fruity Woody",
+        notes: "Pineapple, birch, musk",
+        price: 7200,
+        badge: "Premium",
+        color1: "#edf4df",
+        color2: "#546544",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Terre d'Hermes",
+        brand: "Hermes",
+        gender: "men",
+        season: "autumn",
+        family: "Earthy Woods",
+        notes: "Orange, vetiver, pepper, woods",
+        price: 4550,
+        badge: "Woody",
+        color1: "#f3dfc9",
+        color2: "#8b4b2e",
+        accent: "#d8a15d"
+      },
+      {
+        name: "Tobacco Vanille",
+        brand: "Tom Ford",
+        gender: "men",
+        season: "autumn",
+        family: "Sweet Tobacco",
+        notes: "Tobacco leaf, vanilla, spice",
+        price: 6400,
+        badge: "Warm",
+        color1: "#f1d8c2",
+        color2: "#6c351f",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Leather Noir",
+        brand: "NURY Private",
+        gender: "men",
+        season: "winter",
+        family: "Leather",
+        notes: "Leather, smoke, amber, musk",
+        price: 5200,
+        badge: "Winter",
+        color1: "#d9e4e9",
+        color2: "#213542",
+        accent: "#b8c9d4"
+      },
+      {
+        name: "YSL Libre",
+        brand: "Yves Saint Laurent",
+        gender: "women",
+        season: "spring",
+        family: "Floral Amber",
+        notes: "Lavender, orange blossom, musk",
+        price: 3900,
+        badge: "Elegant",
+        color1: "#fff0f4",
+        color2: "#b8798a",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Good Girl",
+        brand: "Carolina Herrera",
+        gender: "women",
+        season: "autumn",
+        family: "White Floral",
+        notes: "Tuberose, tonka, cacao",
+        price: 3600,
+        badge: "Evening",
+        color1: "#f4dfd6",
+        color2: "#603529",
+        accent: "#e1b36b"
+      },
+      {
+        name: "Miss Dior Bloom",
+        brand: "Dior",
+        gender: "women",
+        season: "spring",
+        family: "Rose Floral",
+        notes: "Rose, peony, white musk",
+        price: 4100,
+        badge: "Spring",
+        color1: "#fff3f7",
+        color2: "#cf91a3",
+        accent: "#f3c4ce"
+      },
+      {
+        name: "Light Blue",
+        brand: "Dolce & Gabbana",
+        gender: "women",
+        season: "summer",
+        family: "Citrus Fresh",
+        notes: "Sicilian lemon, apple, cedar",
+        price: 3350,
+        badge: "Summer",
+        color1: "#eefcff",
+        color2: "#6cb6c8",
+        accent: "#f4d47d"
+      },
+      {
+        name: "La Vie Est Belle",
+        brand: "Lancome",
+        gender: "women",
+        season: "autumn",
+        family: "Gourmand",
+        notes: "Iris, praline, vanilla, patchouli",
+        price: 3850,
+        badge: "Sweet",
+        color1: "#fae4dc",
+        color2: "#a35a45",
+        accent: "#d7a05f"
+      },
+      {
+        name: "Crystal Musk",
+        brand: "NURY Select",
+        gender: "women",
+        season: "winter",
+        family: "Powdery Musk",
+        notes: "Powder, musk, iris, soft woods",
+        price: 3150,
+        badge: "Soft",
+        color1: "#f8fbff",
+        color2: "#7d93a3",
+        accent: "#dfe7ee"
+      },
+      {
+        name: "Baccarat Rouge 540",
+        brand: "Maison Francis Kurkdjian",
+        gender: "unisex",
+        season: "winter",
+        family: "Amber Floral",
+        notes: "Saffron, amberwood, jasmine",
+        price: 6800,
+        badge: "Luxury",
+        color1: "#fff1e8",
+        color2: "#b14636",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Black Orchid",
+        brand: "Tom Ford",
+        gender: "unisex",
+        season: "winter",
+        family: "Dark Floral",
+        notes: "Truffle, orchid, patchouli",
+        price: 5700,
+        badge: "Dark",
+        color1: "#e7e0e8",
+        color2: "#241d27",
+        accent: "#8f729a"
+      },
+      {
+        name: "Neroli Portofino",
+        brand: "Tom Ford",
+        gender: "unisex",
+        season: "summer",
+        family: "Neroli Citrus",
+        notes: "Neroli, bergamot, amber",
+        price: 5400,
+        badge: "Bright",
+        color1: "#edffff",
+        color2: "#38aeb0",
+        accent: "#ffd675"
+      },
+      {
+        name: "Green Tea Serenity",
+        brand: "NURY Botanical",
+        gender: "unisex",
+        season: "spring",
+        family: "Green Fresh",
+        notes: "Green tea, jasmine, clean musk",
+        price: 2650,
+        badge: "Clean",
+        color1: "#f4fbec",
+        color2: "#78945d",
+        accent: "#c8df9a"
+      },
+      {
+        name: "Amber Skin",
+        brand: "NURY Private",
+        gender: "unisex",
+        season: "autumn",
+        family: "Amber Musk",
+        notes: "Amber, vanilla, musk, sandalwood",
+        price: 3500,
+        badge: "Amber",
+        color1: "#f7e2c9",
+        color2: "#9f6335",
+        accent: "#d6a15d"
+      },
+      {
+        name: "Tom Ford Oud Wood",
+        brand: "Tom Ford",
+        gender: "unisex",
+        season: "winter",
+        family: "Oud Woody",
+        notes: "Oud, cardamom, vanilla",
+        price: 6100,
+        badge: "Oud",
+        color1: "#e8ded4",
+        color2: "#3b2d24",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Royal Oud",
+        brand: "Creed",
+        gender: "unisex",
+        season: "winter",
+        family: "Royal Woods",
+        notes: "Oud, cedar, pink pepper",
+        price: 7500,
+        badge: "Royal",
+        color1: "#e7edf2",
+        color2: "#263949",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Velvet Oud Rose",
+        brand: "NURY Oriental",
+        gender: "unisex",
+        season: "spring",
+        family: "Oud Floral",
+        notes: "Rose, oud, saffron, musk",
+        price: 4450,
+        badge: "Floral Oud",
+        color1: "#fff0f4",
+        color2: "#7d414d",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Oud Amber Spice",
+        brand: "NURY Oriental",
+        gender: "unisex",
+        season: "autumn",
+        family: "Spiced Oud",
+        notes: "Oud, amber, cinnamon, resin",
+        price: 4700,
+        badge: "Spice",
+        color1: "#f4dcc7",
+        color2: "#6f331d",
+        accent: "#c8a97a"
+      },
+      {
+        name: "Citrus Oud Breeze",
+        brand: "NURY Oriental",
+        gender: "unisex",
+        season: "summer",
+        family: "Fresh Oud",
+        notes: "Bergamot, light oud, mint, woods",
+        price: 4250,
+        badge: "Rare",
+        color1: "#f3fff8",
+        color2: "#557a67",
+        accent: "#f2cf76"
+      }
+    ];
+
+    function seasonIconSVG(type) {
+      if (type === "spring") return `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg"><path d="M40 32v22" opacity=".5"/><path d="M40 26c5-7 14-9 12 0-2 5-6 7-12 0z" opacity=".7"/><path d="M40 26c-5-7-14-9-12 0 2 5 6 7 12 0z" opacity=".7"/><path d="M40 26c5 7 9 14 0 12-5-2-7-6 0-12z" opacity=".7"/><path d="M40 26c-5 7-9 14 0 12 5-2 7-6 0-12z" opacity=".7"/><circle cx="44" cy="22" r="3.5" fill="currentColor" opacity=".35"/><path d="M40 48c2 3 2 7 6 4" opacity=".4"/></svg>`;
+      if (type === "summer") return `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="11"/><path d="M40 16v6" opacity=".5"/><path d="M40 58v6" opacity=".5"/><path d="M16 40h6" opacity=".5"/><path d="M58 40h6" opacity=".5"/><path d="M22 22l5 5" opacity=".5"/><path d="M53 53l5 5" opacity=".5"/><path d="M22 58l5-5" opacity=".5"/><path d="M53 27l5-5" opacity=".5"/></svg>`;
+      if (type === "autumn") return `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg"><path d="M22 58c12-18 34-28 44-36-10 10-12 28-8 34-12-4-24-2-36 2z" opacity=".8"/><path d="M60 26l-16 12" opacity=".4" stroke-width=".8"/><path d="M52 42l-4-4" opacity=".4" stroke-width=".8"/><circle cx="26" cy="56" r="2" fill="currentColor" opacity=".25"/></svg>`;
+      if (type === "winter") return `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg"><path d="M40 10v60" opacity=".5"/><path d="M10 40h60" opacity=".5"/><path d="M18 18l44 44" opacity=".35"/><path d="M62 18L18 62" opacity=".35"/><path d="M25 25l-8-8" opacity=".25"/><path d="M55 25l8-8" opacity=".25"/><path d="M25 55l-8 8" opacity=".25"/><path d="M55 55l8 8" opacity=".25"/><circle cx="40" cy="40" r="2" fill="currentColor" opacity=".3"/></svg>`;
+      return "";
+    }
+
+    const seasonData = {
+      spring: {
+        icon: seasonIconSVG("spring"),
+        title: "Spring Soft Florals",
+        subtitle: "Light, blooming, romantic, and clean. Perfect for daytime elegance.",
+        bg: "spring-bg"
+      },
+      summer: {
+        icon: seasonIconSVG("summer"),
+        title: "Summer Fresh Citrus",
+        subtitle: "Bright citrus, marine notes, iced tea, mint, and airy woods.",
+        bg: "summer-bg"
+      },
+      autumn: {
+        icon: seasonIconSVG("autumn"),
+        title: "Autumn Warm Amber",
+        subtitle: "Amber, vanilla, tobacco, spice, and elegant woody warmth.",
+        bg: "autumn-bg"
+      },
+      winter: {
+        icon: seasonIconSVG("winter"),
+        title: "Winter Oud & Smoke",
+        subtitle: "Oud, leather, incense, dark musk, resin, and deep evening trails.",
+        bg: "winter-bg"
+      }
+    };
+
+    const intro = document.getElementById("intro");
+    const site = document.getElementById("site");
+    const enterBtn = document.getElementById("enterBtn");
+    const parallaxLayer = document.getElementById("parallaxLayer");
+    const productGrid = document.getElementById("productGrid");
+    const genderFilters = document.querySelectorAll("[data-gender]");
+    const seasonFilters = document.querySelectorAll("[data-season]");
+    const sortSelect = document.getElementById("sortSelect");
+    const minPrice = document.getElementById("minPrice");
+    const maxPrice = document.getElementById("maxPrice");
+    const clearPrice = document.getElementById("clearPrice");
+    const resultCount = document.getElementById("resultCount");
+
+    const cart = document.getElementById("cart");
+    const cartBtn = document.getElementById("cartBtn");
+    const closeCart = document.getElementById("closeCart");
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCheckout = document.getElementById("cartCheckout");
+
+    const toast = document.getElementById("toast");
+
+    const orderModal = document.getElementById("orderModal");
+    const closeOrder = document.getElementById("closeOrder");
+    const orderArt = document.getElementById("orderArt");
+    const orderBrand = document.getElementById("orderBrand");
+    const orderName = document.getElementById("orderName");
+    const orderNotes = document.getElementById("orderNotes");
+    const orderMeta = document.getElementById("orderMeta");
+    const orderPrice = document.getElementById("orderPrice");
+    const orderForm = document.getElementById("orderForm");
+    const modalAddCart = document.getElementById("modalAddCart");
+
+    const seasonModal = document.getElementById("seasonModal");
+    const closeSeason = document.getElementById("closeSeason");
+    const seasonHero = document.getElementById("seasonHero");
+    const seasonProducts = document.getElementById("seasonProducts");
+
+    let currentGender = "all";
+    let currentSeason = "all";
+    let cartData = [];
+    let activeProduct = null;
+
+    function formatPrice(value) {
+      return "EGP " + Number(value).toLocaleString();
+    }
+
+    function bottleSVG(product) {
+      return `
+        <svg viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${product.name}">
+          <defs>
+            <linearGradient id="bg-${safeId(product.name)}" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="${product.color1}"/>
+              <stop offset="100%" stop-color="${product.color2}"/>
+            </linearGradient>
+            <linearGradient id="glass-${safeId(product.name)}" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,.85)"/>
+              <stop offset="42%" stop-color="rgba(255,255,255,.28)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,.22)"/>
+            </linearGradient>
+            <filter id="shadow-${safeId(product.name)}" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="rgba(0,0,0,.32)"/>
+            </filter>
+          </defs>
+
+          <rect width="420" height="520" fill="url(#bg-${safeId(product.name)})"/>
+          <circle cx="86" cy="92" r="70" fill="rgba(255,255,255,.28)"/>
+          <circle cx="340" cy="430" r="115" fill="rgba(255,255,255,.13)"/>
+          <path d="M0 400 C110 340 180 470 420 350 L420 520 L0 520 Z" fill="rgba(255,255,255,.15)"/>
+
+          <g filter="url(#shadow-${safeId(product.name)})">
+            <rect x="174" y="72" width="72" height="82" rx="16" fill="${product.accent}" opacity=".92"/>
+            <rect x="154" y="134" width="112" height="35" rx="9" fill="rgba(255,255,255,.55)"/>
+            <rect x="103" y="160" width="214" height="280" rx="44" fill="url(#glass-${safeId(product.name)})" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+            <rect x="134" y="245" width="152" height="92" rx="8" fill="rgba(255,255,255,.45)" stroke="rgba(255,255,255,.5)"/>
+            <text x="210" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="rgba(37,40,31,.78)" letter-spacing="4">NURY</text>
+            <text x="210" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="rgba(37,40,31,.58)" letter-spacing="2">${product.family.toUpperCase()}</text>
+          </g>
+
+          <text x="210" y="480" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="rgba(255,255,255,.82)" letter-spacing="3">${product.season.toUpperCase()} / ${product.gender.toUpperCase()}</text>
+        </svg>
+      `;
+    }
+
+    function safeId(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    }
+
+    function productImage(index) {
+      const num = (index % 8) + 1;
+      return "images/prod" + num + ".jpg";
+    }
+
+    function enterSite() {
+      intro.classList.add("hide");
+      setTimeout(() => {
+        site.classList.add("show");
+      }, 450);
+    }
+
+    enterBtn.addEventListener("click", enterSite);
+
+    intro.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - .5) * 18;
+      const y = (e.clientY / window.innerHeight - .5) * 18;
+      parallaxLayer.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function getFilteredProducts() {
+      let list = [...products];
+
+      if (currentGender !== "all") {
+        list = list.filter(product => product.gender === currentGender);
+      }
+
+      if (currentSeason !== "all") {
+        list = list.filter(product => product.season === currentSeason);
+      }
+
+      const min = minPrice.value === "" ? null : Number(minPrice.value);
+      const max = maxPrice.value === "" ? null : Number(maxPrice.value);
+
+      if (min !== null && !Number.isNaN(min)) {
+        list = list.filter(product => product.price >= min);
+      }
+
+      if (max !== null && !Number.isNaN(max)) {
+        list = list.filter(product => product.price <= max);
+      }
+
+      if (sortSelect.value === "low") {
+        list.sort((a, b) => a.price - b.price);
+      }
+
+      if (sortSelect.value === "high") {
+        list.sort((a, b) => b.price - a.price);
+      }
+
+      if (sortSelect.value === "name") {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      return list;
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+
+      resultCount.textContent = `Showing ${list.length} product${list.length === 1 ? "" : "s"}`;
+
+      if (!list.length) {
+        productGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>No products found</h3>
+            <p>
+              جرّب توسع السعر أو اختار All. النظام متظبط بحيث كل جندر له منتجات في الفصول،
+              لكن ممكن رينج السعر هو اللي مانع ظهور النتائج.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      productGrid.innerHTML = list.map(product => {
+        const originalIndex = products.indexOf(product);
+
+        return `
+          <article class="product" onclick="openOrder(${originalIndex})">
+            <span class="badge">${product.badge}</span>
+            <span class="gender-chip">${product.gender}</span>
+            <div class="pic">
+              <img src="${productImage(originalIndex)}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <div class="info">
+              <div class="brand">${product.brand}</div>
+              <h3>${product.name}</h3>
+              <p class="notes">${product.notes}</p>
+              <div class="meta">
+                <span>${product.season}</span>
+                <span>${product.family}</span>
+              </div>
+              <p class="price">${formatPrice(product.price)}</p>
+              <button class="add" onclick="event.stopPropagation(); addToCart(${originalIndex})">Add to Cart</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    genderFilters.forEach(btn => {
+      btn.addEventListener("click", () => {
+        genderFilters.forEach(item => item.classList.remove("active"));
+        btn.classList.add("active");
+        currentGender = btn.dataset.gender;
+        renderProducts();
+      });
+    });
+
+    seasonFilters.forEach(btn => {
+      btn.addEventListener("click", () => {
+        seasonFilters.forEach(item => item.classList.remove("active"));
+        btn.classList.add("active");
+        currentSeason = btn.dataset.season;
+        renderProducts();
+      });
+    });
+
+    sortSelect.addEventListener("change", renderProducts);
+    minPrice.addEventListener("input", renderProducts);
+    maxPrice.addEventListener("input", renderProducts);
+
+    clearPrice.addEventListener("click", () => {
+      minPrice.value = "";
+      maxPrice.value = "";
+      renderProducts();
+    });
+
+    function openOrder(index) {
+      const product = products[index];
+      activeProduct = product;
+
+      orderArt.innerHTML = bottleSVG(product);
+      orderBrand.textContent = product.brand;
+      orderName.textContent = product.name;
+      orderNotes.textContent = product.notes;
+      orderPrice.textContent = formatPrice(product.price);
+      orderMeta.innerHTML = `
+        <span>${product.gender}</span>
+        <span>${product.season}</span>
+        <span>${product.family}</span>
+      `;
+
+      document.getElementById("orderSize").value = "50ml";
+      document.getElementById("orderQty").value = 1;
+
+      orderModal.classList.add("open");
+      document.body.classList.add("lock");
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.remove("open");
+      document.body.classList.remove("lock");
+    }
+
+    closeOrder.addEventListener("click", closeOrderModal);
+
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!activeProduct) return;
+
+      const order = {
+        product: activeProduct.name,
+        brand: activeProduct.brand,
+        price: activeProduct.price,
+        size: document.getElementById("orderSize").value,
+        qty: Number(document.getElementById("orderQty").value),
+        customer: document.getElementById("customerName").value,
+        phone: document.getElementById("customerPhone").value,
+        address: document.getElementById("customerAddress").value
+      };
+
+      const total = order.price * order.qty;
+
+      alert(
+        "Demo order confirmed ✅\n\n" +
+        "Product: " + order.product + "\n" +
+        "Brand: " + order.brand + "\n" +
+        "Size: " + order.size + "\n" +
+        "Quantity: " + order.qty + "\n" +
+        "Total: " + formatPrice(total) + "\n\n" +
+        "Customer: " + order.customer + "\n" +
+        "Phone: " + order.phone + "\n" +
+        "Address: " + order.address
+      );
+
+      orderForm.reset();
+      document.getElementById("orderQty").value = 1;
+      closeOrderModal();
+    });
+
+    modalAddCart.addEventListener("click", () => {
+      if (!activeProduct) return;
+      addToCart(products.indexOf(activeProduct));
+      closeOrderModal();
+    });
+
+    function addToCart(index) {
+      const product = products[index];
+      const existing = cartData.find(item => item.name === product.name);
+
+      if (existing) {
+        existing.qty++;
+      } else {
+        cartData.push({ ...product, qty: 1 });
+      }
+
+      updateCart();
+      showToast("Added to cart");
+    }
+
+    function updateCart() {
+      const count = cartData.reduce((sum, item) => sum + item.qty, 0);
+      const total = cartData.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCount.textContent = count;
+      cartTotal.textContent = formatPrice(total);
+
+      if (!cartData.length) {
+        cartItems.textContent = "Your cart is empty.";
+        return;
+      }
+
+      cartItems.innerHTML = cartData.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small>${item.brand} / ${item.season} / ${item.gender}</small><br>
+            <small>Qty: ${item.qty}</small>
+          </div>
+          <div>${formatPrice(item.price * item.qty)}</div>
+        </div>
+      `).join("");
+    }
+
+    cartBtn.addEventListener("click", () => {
+      cart.classList.add("open");
+    });
+
+    closeCart.addEventListener("click", () => {
+      cart.classList.remove("open");
+    });
+
+    cartCheckout.addEventListener("click", () => {
+      if (!cartData.length) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      const total = cartData.reduce((sum, item) => sum + item.price * item.qty, 0);
+      alert("Demo checkout started ✅\nTotal: " + formatPrice(total));
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    document.querySelectorAll("[data-season-card]").forEach(card => {
+      card.addEventListener("click", () => {
+        openSeason(card.dataset.seasonCard);
+      });
+    });
+
+    let seasonGenderFilter = "all";
+    let seasonFamilyFilter = "all";
+    let seasonMinPrice = "";
+    let seasonMaxPrice = "";
+    let activeSeasonKey = null;
+
+    function seasonFilteredProducts() {
+      if (!activeSeasonKey) return [];
+      let list = products.filter(p => p.season === activeSeasonKey);
+
+      if (seasonGenderFilter !== "all") {
+        list = list.filter(p => p.gender === seasonGenderFilter);
+      }
+
+      if (seasonFamilyFilter !== "all") {
+        list = list.filter(p => p.family === seasonFamilyFilter);
+      }
+
+      const mn = seasonMinPrice === "" ? null : Number(seasonMinPrice);
+      const mx = seasonMaxPrice === "" ? null : Number(seasonMaxPrice);
+      if (mn !== null && !Number.isNaN(mn)) list = list.filter(p => p.price >= mn);
+      if (mx !== null && !Number.isNaN(mx)) list = list.filter(p => p.price <= mx);
+
+      return list;
+    }
+
+    function renderSeasonProducts() {
+      const list = seasonFilteredProducts();
+
+      if (!list.length) {
+        seasonProducts.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><h3>No products</h3><p>Try changing filters.</p></div>';
+        return;
+      }
+
+      seasonProducts.innerHTML = list.map(product => {
+        const index = products.indexOf(product);
+        return `
+          <article class="product" onclick="closeSeasonModal(); openOrder(${index})">
+            <span class="badge">${product.badge}</span>
+            <span class="gender-chip">${product.gender}</span>
+            <div class="pic">
+              <img src="${productImage(index)}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <div class="info">
+              <div class="brand">${product.brand}</div>
+              <h3>${product.name}</h3>
+              <p class="notes">${product.notes}</p>
+              <div class="meta">
+                <span>${product.gender}</span>
+                <span>${product.family}</span>
+              </div>
+              <p class="price">${formatPrice(product.price)}</p>
+              <button class="add" onclick="event.stopPropagation(); addToCart(${index})">Add to Cart</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setupSeasonFilters() {
+      document.querySelectorAll("#seasonGenderFilters .filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#seasonGenderFilters .filter").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          seasonGenderFilter = btn.dataset.sgender;
+          renderSeasonProducts();
+        });
+      });
+
+      document.getElementById("sMinPrice").addEventListener("input", function() {
+        seasonMinPrice = this.value;
+        renderSeasonProducts();
+      });
+
+      document.getElementById("sMaxPrice").addEventListener("input", function() {
+        seasonMaxPrice = this.value;
+        renderSeasonProducts();
+      });
+
+      document.getElementById("sFamilyFilter").addEventListener("change", function() {
+        seasonFamilyFilter = this.value;
+        renderSeasonProducts();
+      });
+    }
+
+    function openSeason(season) {
+      activeSeasonKey = season;
+      seasonGenderFilter = "all";
+      seasonFamilyFilter = "all";
+      seasonMinPrice = "";
+      seasonMaxPrice = "";
+
+      const data = seasonData[season];
+
+      seasonHero.className = `season-hero ${data.bg}`;
+      seasonHero.innerHTML = `
+        <div class="big-icon">${data.icon}</div>
+        <p class="eyebrow">${season}</p>
+        <h2>${data.title}</h2>
+        <p>${data.subtitle}</p>
+      `;
+
+      // Reset season filter UI
+      document.querySelectorAll("#seasonGenderFilters .filter").forEach(b => b.classList.remove("active"));
+      document.querySelector("#seasonGenderFilters .filter[data-sgender='all']").classList.add("active");
+      document.getElementById("sMinPrice").value = "";
+      document.getElementById("sMaxPrice").value = "";
+      document.getElementById("sFamilyFilter").value = "all";
+
+      // Populate family filter
+      const families = [...new Set(products.filter(p => p.season === season).map(p => p.family))].sort();
+      const familySelect = document.getElementById("sFamilyFilter");
+      familySelect.innerHTML = '<option value="all">All Families</option>' + families.map(f => `<option value="${f}">${f}</option>`).join("");
+
+      renderSeasonProducts();
+
+      seasonModal.classList.add("open");
+      document.body.classList.add("lock");
+    }
+
+    function closeSeasonModal() {
+      seasonModal.classList.remove("open");
+      document.body.classList.remove("lock");
+    }
+
+    closeSeason.addEventListener("click", closeSeasonModal);
+
+    seasonModal.addEventListener("click", (e) => {
+      if (e.target === seasonModal) closeSeasonModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeOrderModal();
+        closeSeasonModal();
+        cart.classList.remove("open");
+      }
+    });
+
+    // ── Season filter setup ──
+    setupSeasonFilters();
+
+    // ── Language toggle ──
+    let currentLang = "en";
+    const langToggle = document.getElementById("langToggle");
+
+    const langText = {
+      en: {
+        topbar: "Free delivery on luxury fragrance orders",
+        shop: "Shop",
+        seasons: "Seasons",
+        story: "Story",
+        search: "Search",
+        cart: "Cart",
+        heroEyebrow: "Signature Collection",
+        heroTitle: "Scents that speak before you do.",
+        heroDesc: "Discover a curated fragrance universe divided by season, mood, gender, and budget. Every perfume opens a complete demo order experience.",
+        heroBtn: "Explore Collection",
+        trust: ["★★★★★", "Long Lasting Inspired Scents", "Gender Based Filtering", "Seasonal Fragrance Guide", "Demo Order System"],
+        shopEyebrow: "Fragrance Collection",
+        shopTitle: "International Perfume Selection",
+        shopDesc: "Choose by gender, season, price, or fragrance family. Click any perfume to start a demo order.",
+        gender: "Gender",
+        season: "Season",
+        price: "Price Range",
+        all: "All",
+        allSeasons: "All Seasons",
+        featured: "Featured",
+        low: "Price Low to High",
+        high: "Price High to Low",
+        nameSort: "Name A to Z",
+        seasonEyebrow: "Choose By Mood",
+        seasonTitle: "Fragrance For Every Season",
+        seasonDesc: "Each season has its own identity, notes, colors, icon, and dedicated perfume recommendations.",
+        springTitle: "Soft Florals",
+        springDesc: "Rose, peony, jasmine, green tea, and clean musks.",
+        springOpen: "Open Spring Selection",
+        summerTitle: "Fresh Citrus",
+        summerDesc: "Bergamot, grapefruit, marine notes, mint, and tea.",
+        summerOpen: "Open Summer Selection",
+        autumnTitle: "Warm Amber",
+        autumnDesc: "Vanilla, amber, cinnamon, spice, tobacco, and soft woods.",
+        autumnOpen: "Open Autumn Selection",
+        winterTitle: "Oud & Smoke",
+        winterDesc: "Oud, leather, incense, dark woods, musk, and resin.",
+        winterOpen: "Open Winter Selection",
+        storyEyebrow: "Our Story",
+        storyTitle: "A quiet luxury fragrance experience.",
+        storyP1: "NURY is designed as a minimal luxury fragrance house with a clean beige palette, earthy green details, gold accents, seasonal recommendations, and refined product presentation.",
+        storyP2: "This is a fully static HTML, CSS and JavaScript experience. No broken external images.",
+        storyBtn: "Shop Now",
+        newsletterTitle: "Join the NURY circle",
+        newsletterDesc: "Receive new scent drops, offers, and fragrance recommendations.",
+        subscribe: "Subscribe",
+        footerDesc: "A luxury-inspired fragrance interface created as a static HTML, CSS and JavaScript page.",
+        footerShop: "Shop",
+        footerPerfumes: "Perfumes",
+        footerSeasonal: "Seasonal Scents",
+        footerGifts: "Gift Sets",
+        footerSupport: "Support",
+        footerShipping: "Shipping",
+        footerReturns: "Returns",
+        footerFaq: "FAQ",
+        footerContact: "Contact",
+        footerCity: "Cairo, Egypt",
+        footerEmail: "hello@nury.demo",
+        footerPhone: "+20 100 000 0000"
+      },
+      ar: {
+        topbar: "توصيل مجاني لطلبات العطور الفاخرة",
+        shop: "تسوق",
+        seasons: "الفصول",
+        story: "قصتنا",
+        search: "بحث",
+        cart: "السلة",
+        heroEyebrow: "مجموعة مميزة",
+        heroTitle: "عطور تتحدث قبل أن تنطق.",
+        heroDesc: "اكتشف عالم عطور منسق حسب الفصل والمزاج والجنس والميزانية. كل عطر يفتح تجربة طلب تجريبي كاملة.",
+        heroBtn: "استعرض المجموعة",
+        trust: ["★★★★★", "عطور تدوم طويلاً", "تصفية حسب الجنس", "دليل العطور الفصلية", "نظام طلب تجريبي"],
+        shopEyebrow: "مجموعة العطور",
+        shopTitle: "تشكيلة عطور عالمية",
+        shopDesc: "اختر حسب الجنس، الفصل، السعر، أو عائلة العطر. اضغط على أي عطر لبدء طلب تجريبي.",
+        gender: "الجنس",
+        season: "الفصل",
+        price: "نطاق السعر",
+        all: "الكل",
+        allSeasons: "كل الفصول",
+        featured: "مميز",
+        low: "السعر من الأقل",
+        high: "السعر من الأعلى",
+        nameSort: "الاسم أ-ي",
+        seasonEyebrow: "اختر حسب المزاج",
+        seasonTitle: "عطر لكل فصل",
+        seasonDesc: "كل فصل له هويته الخاصة ونغماته وألوانه وأيقونته وتوصيات العطور المخصصة.",
+        springTitle: "أزهار ناعمة",
+        springDesc: "ورد، بيوني، ياسمين، شاي أخضر، ومسك نقي.",
+        springOpen: "افتح تشكيلة الربيع",
+        summerTitle: "حمضيات منعشة",
+        summerDesc: "برغموت، جريب فروت، نوتات بحرية، نعناع، وشاي.",
+        summerOpen: "افتح تشكيلة الصيف",
+        autumnTitle: "عنبر دافئ",
+        autumnDesc: "فانيليا، عنبر، قرفة، بهارات، تبغ، وأخشاب ناعمة.",
+        autumnOpen: "افتح تشكيلة الخريف",
+        winterTitle: "عود ودخان",
+        winterDesc: "عود، جلد، بخور، أخشاب داكنة، مسك، وراتنج.",
+        winterOpen: "افتح تشكيلة الشتاء",
+        storyEyebrow: "قصتنا",
+        storyTitle: "تجربة عطور فاخرة هادئة.",
+        storyP1: "NURY صممت كبيت عطور فاخر بألوان بيج نظيفة وتفاصيل خضراء ترابية وذهبية وتوصيات موسمية وعرض منتجات راقي.",
+        storyP2: "هذه تجربة HTML و CSS و JavaScript ثابتة بالكامل. لا صور خارجية مكسورة.",
+        storyBtn: "تسوق الآن",
+        newsletterTitle: "انضم لدائرة NURY",
+        newsletterDesc: "استلم إصدارات العطور الجديدة والعروض والتوصيات.",
+        subscribe: "اشترك",
+        footerDesc: "واجهة عطور فاخرة تم إنشاؤها كصفحة HTML و CSS و JavaScript ثابتة.",
+        footerShop: "تسوق",
+        footerPerfumes: "عطور",
+        footerSeasonal: "عطور فصلية",
+        footerGifts: "هدايا",
+        footerSupport: "الدعم",
+        footerShipping: "الشحن",
+        footerReturns: "الإرجاع",
+        footerFaq: "الأسئلة الشائعة",
+        footerContact: "اتصل بنا",
+        footerCity: "القاهرة، مصر",
+        footerEmail: "hello@nury.demo",
+        footerPhone: "+20 100 000 0000"
+      }
+    };
+
+    function applyLang(lang) {
+      const t = langText[lang];
+      currentLang = lang;
+      const langLabel = lang === "en" ? "EN" : "العربية";
+      langToggle.textContent = langLabel;
+      const mobileLang = document.getElementById("mobileLangToggle");
+      if (mobileLang) mobileLang.textContent = langLabel;
+      document.documentElement.lang = lang;
+
+      // Topbar
+      document.querySelector(".topbar").textContent = t.topbar;
+
+      // Nav links
+      const navLinks = document.querySelectorAll(".links a");
+      navLinks[0].textContent = t.shop;
+      navLinks[1].textContent = t.seasons;
+      navLinks[2].textContent = t.story;
+
+      // Mobile menu links
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+      if (mobileLinks.length >= 3) {
+        mobileLinks[0].textContent = t.shop;
+        mobileLinks[1].textContent = t.seasons;
+        mobileLinks[2].textContent = t.story;
+      }
+
+      // Cart
+      const cartBtnNode = document.querySelector(".actions .icon");
+      if (cartBtnNode) {
+        const oldCount = cartBtnNode.querySelector("#cartCount");
+        if (oldCount) {
+          const count = cartData.reduce((s, i) => s + i.qty, 0);
+          cartBtnNode.childNodes[0].textContent = t.cart + " ";
+          oldCount.textContent = count;
+        }
+      }
+
+      // Hero
+      document.querySelector(".hero-text .eyebrow").textContent = t.heroEyebrow;
+      document.querySelector(".hero-text h2").textContent = t.heroTitle;
+      document.querySelector(".hero-text p").textContent = t.heroDesc;
+      document.querySelector(".hero-text .btn").textContent = t.heroBtn;
+
+      // Trust bar
+      const trust = document.querySelectorAll(".trust span");
+      t.trust.forEach((val, i) => { if (trust[i]) trust[i].textContent = val; });
+
+      // Shop section
+      document.querySelector("#shop .head .eyebrow").textContent = t.shopEyebrow;
+      document.querySelector("#shop .head h2").textContent = t.shopTitle;
+      document.querySelector("#shop .head p").textContent = t.shopDesc;
+
+      // Filter labels
+      document.querySelectorAll(".filter-title")[0].textContent = t.gender;
+      document.querySelectorAll(".filter-title")[1].textContent = t.season;
+      document.querySelectorAll(".filter-title")[2].textContent = t.price;
+
+      // Filter buttons
+      const gf = document.querySelectorAll("#genderFilters .filter");
+      if (gf[0]) gf[0].textContent = t.all;
+      const sf = document.querySelectorAll("#seasonFilters .filter");
+      if (sf[0]) sf[0].textContent = t.allSeasons;
+
+      // Sort options
+      const sort = document.getElementById("sortSelect");
+      sort.options[0].text = t.featured;
+      sort.options[1].text = t.low;
+      sort.options[2].text = t.high;
+      sort.options[3].text = t.nameSort;
+
+      // Seasons section
+      document.querySelector("#seasons .head .eyebrow").textContent = t.seasonEyebrow;
+      document.querySelector("#seasons .head h2").textContent = t.seasonTitle;
+      document.querySelector("#seasons .head p").textContent = t.seasonDesc;
+
+      // Season cards
+      const seasons = document.querySelectorAll(".season");
+      if (seasons.length >= 4) {
+        const sData = [
+          { h4: t.springTitle, p: t.springDesc, small: t.springOpen },
+          { h4: t.summerTitle, p: t.summerDesc, small: t.summerOpen },
+          { h4: t.autumnTitle, p: t.autumnDesc, small: t.autumnOpen },
+          { h4: t.winterTitle, p: t.winterDesc, small: t.winterOpen }
+        ];
+        seasons.forEach((s, i) => {
+          s.querySelector("h4").textContent = sData[i].h4;
+          s.querySelector("p").textContent = sData[i].p;
+          s.querySelector("small").textContent = sData[i].small;
+        });
+      }
+
+      // Story
+      document.querySelector("#story .eyebrow").textContent = t.storyEyebrow;
+      document.querySelector("#story h2").textContent = t.storyTitle;
+      const storyPs = document.querySelectorAll("#story .story > div:last-child p");
+      if (storyPs[1]) storyPs[0].textContent = t.storyP1;
+      if (storyPs[2]) storyPs[1].textContent = t.storyP2;
+      document.querySelector("#story .btn").textContent = t.storyBtn;
+
+      // Newsletter
+      document.querySelector(".newsletter h2").textContent = t.newsletterTitle;
+      document.querySelector(".newsletter p").textContent = t.newsletterDesc;
+      document.querySelector(".newsletter .form button").textContent = t.subscribe;
+
+      // Footer
+      document.querySelectorAll(".foot > div")[0].querySelector("p").textContent = t.footerDesc;
+      document.querySelectorAll(".foot > div")[1].querySelector("h4").textContent = t.footerShop;
+      const fl1 = document.querySelectorAll(".foot > div")[1].querySelectorAll("a");
+      fl1[0].textContent = t.footerPerfumes;
+      fl1[1].textContent = t.footerSeasonal;
+      fl1[2].textContent = t.footerGifts;
+      document.querySelectorAll(".foot > div")[2].querySelector("h4").textContent = t.footerSupport;
+      const fl2 = document.querySelectorAll(".foot > div")[2].querySelectorAll("a");
+      fl2[0].textContent = t.footerShipping;
+      fl2[1].textContent = t.footerReturns;
+      fl2[2].textContent = t.footerFaq;
+      document.querySelectorAll(".foot > div")[3].querySelector("h4").textContent = t.footerContact;
+      const fc = document.querySelectorAll(".foot > div")[3].querySelectorAll("p");
+      fc[0].textContent = t.footerCity;
+      fc[1].textContent = t.footerEmail;
+      fc[2].textContent = t.footerPhone;
+    }
+
+    langToggle.addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "ar" : "en");
+    });
+
+    // ── Dark mode toggle ──
+    const darkToggle = document.getElementById("darkToggle");
+    let isDark = false;
+
+    function toggleDark() {
+      isDark = !isDark;
+      document.documentElement.classList.toggle("dark", isDark);
+      const html = isDark
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2" opacity=".6"/><path d="M12 21v2" opacity=".6"/><path d="M4.22 4.22l1.42 1.42" opacity=".6"/><path d="M18.36 18.36l1.42 1.42" opacity=".6"/><path d="M1 12h2" opacity=".6"/><path d="M21 12h2" opacity=".6"/><path d="M4.22 19.78l1.42-1.42" opacity=".6"/><path d="M18.36 5.64l1.42-1.42" opacity=".6"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      darkToggle.innerHTML = html;
+      darkToggle.title = isDark ? "Light mode" : "Dark mode";
+      const mobileDark = document.getElementById("mobileDarkToggle");
+      if (mobileDark) mobileDark.innerHTML = html;
+    }
+
+    darkToggle.addEventListener("click", toggleDark);
+
+    // ── Intro dust particles ──
+    function createDust() {
+      const container = document.getElementById("dustContainer");
+      for (let i = 0; i < 80; i++) {
+        const d = document.createElement("div");
+        d.className = "dust";
+        d.style.left = Math.random() * 100 + "%";
+        const size = 1 + Math.random() * 3;
+        d.style.width = size + "px";
+        d.style.height = size + "px";
+        d.style.animationDuration = (14 + Math.random() * 26) + "s";
+        d.style.animationDelay = (Math.random() * 20) + "s";
+        const op = 0.15 + Math.random() * 0.45;
+        d.style.opacity = op;
+        d.style.background = "rgba(200,147,74," + op + ")";
+        if (Math.random() > 0.65) {
+          d.style.boxShadow = "0 0 8px rgba(200,147,74," + (op * 0.6) + ")";
+        }
+        container.appendChild(d);
+      }
+    }
+    createDust();
+
+    // ── Intro character animation ──
+    (function animateIntroTitle() {
+      const title = document.getElementById("introTitle");
+      const text = title.textContent;
+      title.innerHTML = '<span class="char-container">' + text.split("").map((ch, i) =>
+        '<span class="char" style="animation-delay:' + (1.4 + i * 0.18) + 's">' + ch + '</span>'
+      ).join("") + '</span>';
+
+      const tagline = document.getElementById("taglineInner");
+      const words = tagline.textContent.split(" ");
+      tagline.innerHTML = words.map((w, i) =>
+        '<span style="animation-delay:' + (2.8 + i * 0.25) + 's">' + w + '</span>'
+      ).join(" ");
+    })();
+
+    // ── Bottom dashboard ──
+    const dashItems = document.querySelectorAll(".dash-item");
+    const dashBadge = document.getElementById("dashBadge");
+
+    function updateDash(count) {
+      if (dashBadge) dashBadge.textContent = count;
+    }
+
+    // Override cartCount display to also update dash
+    const origUpdateCart = updateCart;
+    updateCart = function() {
+      origUpdateCart();
+      const count = cartData.reduce((s, i) => s + i.qty, 0);
+      updateDash(count);
+    };
+
+    dashItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const section = item.dataset.section;
+
+        if (section === "cart") {
+          cart.classList.add("open");
+          return;
+        }
+
+        dashItems.forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        const el = document.getElementById(section);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Update active dash item on scroll
+    let scrollTimeout;
+    window.addEventListener("scroll", () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const sections = ["shop", "seasons", "story"];
+        let current = "shop";
+        sections.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= window.innerHeight * 0.4 && rect.bottom >= 100) {
+              current = id;
+            }
+          }
+        });
+        dashItems.forEach(i => {
+          i.classList.toggle("active", i.dataset.section === current);
+        });
+      }, 60);
+    });
+
+    // ── Hamburger menu ──
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+
+    function openMobile() {
+      hamburger.classList.add("active");
+      mobileMenu.classList.add("open");
+      mobileOverlay.classList.add("open");
+      document.body.classList.add("lock");
+    }
+
+    function closeMobile() {
+      hamburger.classList.remove("active");
+      mobileMenu.classList.remove("open");
+      mobileOverlay.classList.remove("open");
+      document.body.classList.remove("lock");
+    }
+
+    hamburger.addEventListener("click", () => {
+      if (mobileMenu.classList.contains("open")) {
+        closeMobile();
+      } else {
+        openMobile();
+      }
+    });
+
+    mobileOverlay.addEventListener("click", closeMobile);
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", closeMobile);
+    });
+
+    // Sync mobile dark/lang toggles with main
+    document.getElementById("mobileLangToggle").addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "ar" : "en");
+      closeMobile();
+    });
+
+    document.getElementById("mobileDarkToggle").addEventListener("click", () => {
+      toggleDark();
+      closeMobile();
+    });
+
+    // ── Grid toggle ──
+    const gridWrap = document.getElementById("gridWrap");
+    const gridToggle = document.getElementById("gridToggle");
+    const toggleLabel = document.getElementById("toggleLabel");
+    let gridOpen = false;
+
+    // Desktop: always expanded
+    function isMobile() {
+      return window.innerWidth <= 820;
+    }
+
+    function updateToggle(count) {
+      if (!isMobile()) {
+        gridWrap.classList.remove("collapsed");
+        gridToggle.style.display = "none";
+        return;
+      }
+      gridToggle.style.display = "block";
+      if (!gridOpen) {
+        toggleLabel.textContent = "Show " + count + " Products";
+      } else {
+        toggleLabel.textContent = "Hide Products";
+      }
+    }
+
+    function toggleGrid() {
+      gridOpen = !gridOpen;
+      gridWrap.classList.toggle("collapsed", !gridOpen);
+      gridToggle.classList.toggle("open", gridOpen);
+      const count = getFilteredProducts().length;
+      updateToggle(count);
+    }
+
+    gridToggle.addEventListener("click", toggleGrid);
+
+    // Auto-expand on filter change
+    function autoExpandGrid() {
+      if (isMobile() && !gridOpen) {
+        gridOpen = true;
+        gridWrap.classList.remove("collapsed");
+        gridToggle.classList.add("open");
+      }
+    }
+
+    // Patch filter functions to auto-expand
+    genderFilters.forEach(btn => {
+      const orig = btn.click;
+      btn.addEventListener("click", autoExpandGrid);
+    });
+    seasonFilters.forEach(btn => {
+      btn.addEventListener("click", autoExpandGrid);
+    });
+    minPrice.addEventListener("input", autoExpandGrid);
+    maxPrice.addEventListener("input", autoExpandGrid);
+    sortSelect.addEventListener("change", autoExpandGrid);
+    document.getElementById("clearPrice").addEventListener("click", autoExpandGrid);
+
+    // Hook into renderProducts to update toggle label
+    const origRender = renderProducts;
+    renderProducts = function() {
+      origRender();
+      const count = getFilteredProducts().length;
+      updateToggle(count);
+    };
+
+    // ── Music player ──
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let musicStarted = false;
+
+    function tryPlayMusic() {
+      if (musicStarted) return;
+      audio.volume = 0.35;
+      audio.play().then(() => {
+        musicStarted = true;
+        musicBtn.classList.remove("muted");
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (!musicStarted) {
+        tryPlayMusic();
+        return;
+      }
+      if (audio.paused) {
+        audio.play();
+        musicBtn.classList.remove("muted");
+      } else {
+        audio.pause();
+        musicBtn.classList.add("muted");
+      }
+    }
+
+    musicBtn.addEventListener("click", toggleMusic);
+
+    // Try play immediately (may be blocked by browser)
+    tryPlayMusic();
+
+    // Try on any user interaction anywhere (including intro click)
+    function startOnInteraction() {
+      tryPlayMusic();
+    }
+    document.addEventListener("click", startOnInteraction);
+    document.addEventListener("touchstart", startOnInteraction);
+    document.addEventListener("keydown", startOnInteraction);
+
+    // ── Init grid state ──
+    if (isMobile()) {
+      gridOpen = false;
+      gridWrap.classList.add("collapsed");
+      gridToggle.classList.remove("open");
+    } else {
+      gridOpen = true;
+      gridWrap.classList.remove("collapsed");
+      gridToggle.style.display = "none";
+    }
+    const initCount = getFilteredProducts().length;
+    updateToggle(initCount);
+
+    // ── Auto-enter ──
+    setTimeout(() => {
+      if (!intro.classList.contains("hide")) {
+        enterSite();
+      }
+    }, 8000);
+
+    renderProducts();
+    updateCart();
+  </script>
+</body>
+</html>
